@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  rcb-monitor:
+    build: .
+    container_name: rcb-ticket-monitor
+    restart: unless-stopped        # auto-restarts on crash or reboot
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - CHAT_ID=${CHAT_ID}
+      - CHECK_INTERVAL=${CHECK_INTERVAL:-60}
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./logs:/app/logs           # persist logs outside container
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
